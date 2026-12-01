@@ -246,9 +246,9 @@ class CPClient:
             "gaia_available": True,
         }
         try:
-            result["physical"] = self.gaia_call(
-                "show-physical-interfaces", target
-            ).get("objects", [])
+            result["physical"] = self.gaia_call("show-physical-interfaces", target).get(
+                "objects", []
+            )
         except (CPAPIError, requests.HTTPError):
             result["gaia_available"] = False
             return result

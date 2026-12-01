@@ -30,10 +30,13 @@ def _revalidate_session() -> tuple | None:
         checker = current_app.extensions.get("tsuite_session_checker")
         if checker is not None and not checker(username, login_at):
             flask_session.clear()
-            if request.path.startswith("/api/") or request.path.startswith("/admin/api/"):
+            if request.path.startswith("/api/") or request.path.startswith(
+                "/admin/api/"
+            ):
                 return jsonify({"error": "Session expired"}), 401
             return redirect(url_for("auth.login")), 302
         from app.groups import get_allowed_tabs
+
         flask_session["role"] = "viewer"
         flask_session["allowed_tabs"] = list(get_allowed_tabs(username, role="viewer"))
     elif username:
