@@ -124,16 +124,18 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     checker = session_checker_from_env()
     app.extensions["tsuite_session_checker"] = checker  # None disables the check
-    app.register_blueprint(create_blueprint(
-        app_id=APP_ID,
-        display_name="chkHealth",
-        health_path="/login",
-        get_tabs=lambda: sorted(registry.known_tabs()),
-        get_groups=_groups.list_group_names,
-        apply_group_change=_groups.apply_group_change,
-        verify_service_token=verify_service_token,
-        capabilities=["revocations"] if checker else [],
-    ))
+    app.register_blueprint(
+        create_blueprint(
+            app_id=APP_ID,
+            display_name="chkHealth",
+            health_path="/login",
+            get_tabs=lambda: sorted(registry.known_tabs()),
+            get_groups=_groups.list_group_names,
+            apply_group_change=_groups.apply_group_change,
+            verify_service_token=verify_service_token,
+            capabilities=["revocations"] if checker else [],
+        )
+    )
 
     if not app.testing:
         import threading as _t

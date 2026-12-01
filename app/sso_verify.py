@@ -20,7 +20,9 @@ from cryptography.hazmat.primitives import serialization
 
 APP_ID = "chkhealth"
 
-_PEM_RE = re.compile(rb"-----BEGIN PUBLIC KEY-----.+?-----END PUBLIC KEY-----", re.DOTALL)
+_PEM_RE = re.compile(
+    rb"-----BEGIN PUBLIC KEY-----.+?-----END PUBLIC KEY-----", re.DOTALL
+)
 
 
 def _key_path() -> Path:
