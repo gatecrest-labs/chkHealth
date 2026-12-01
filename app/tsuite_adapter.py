@@ -110,7 +110,10 @@ def create_blueprint(
         if not isinstance(member, bool):
             abort(400, description="member must be true or false")
         if username.startswith("_service:"):
-            abort(400, description="cannot grant group membership to a service sentinel username")
+            abort(
+                400,
+                description="cannot grant group membership to a service sentinel username",
+            )
         if group not in get_groups():
             abort(400, description=f"no such group: {group}")
         apply_group_change(username, group, member)
@@ -224,7 +227,9 @@ def make_http_fetch(
     opener = urllib.request.build_opener(*handlers)
 
     def fetch() -> dict:
-        request_ = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+        request_ = urllib.request.Request(
+            url, headers={"Authorization": f"Bearer {token}"}
+        )
         deadline = time.monotonic() + 2 * timeout
         chunks: list[bytes] = []
         total = 0
@@ -249,7 +254,11 @@ def session_checker_from_env(environ=os.environ) -> Callable[[str, float], bool]
     token = environ.get("TSUITE_REVOCATIONS_TOKEN", "").strip()
     if not url or not token:
         return None
-    verify = environ.get("TSUITE_REVOCATIONS_VERIFY_TLS", "true").strip().lower() not in (
-        "false", "0", "no",
+    verify = environ.get(
+        "TSUITE_REVOCATIONS_VERIFY_TLS", "true"
+    ).strip().lower() not in (
+        "false",
+        "0",
+        "no",
     )
     return make_session_checker(fetch=make_http_fetch(url, token, verify_tls=verify))
