@@ -1,7 +1,7 @@
 {
   "tools": [
     {
-      "description": "One gateway or cluster in detail: health summary plus its interfaces.\n\nInterfaces come live from Gaia on the gateway (for a cluster, the\nhighest-priority member with SIC communicating). When Gaia cannot be\nreached, the interfaces configured in the management database are returned\ninstead and `interfaces.source` says \"management\".\n",
+      "description": "One gateway or cluster in detail: health summary plus its interfaces.\n\nInterfaces come live from Gaia on the gateway (for a cluster, the\nhighest-priority member with SIC communicating). When Gaia cannot be\nreached, the interfaces configured in the management database are returned\ninstead and `interfaces.source` says \"management\".",
       "inputSchema": {
         "properties": {
           "domain": {
@@ -23,7 +23,7 @@
       "name": "get_gateway"
     },
     {
-      "description": "A gateway's routing table and BGP peers, read live from Gaia.\n\nRoutes need R81.20 or later; BGP peer state needs R82. `limit` caps the\nroutes returned (1-500); `protocol_counts` always covers the whole table.\n",
+      "description": "A gateway's routing table and BGP peers, read live from Gaia.\n\nRoutes need R81.20 or later; BGP peer state needs R82. `limit` caps the\nroutes returned (1-500); `protocol_counts` always covers the whole table.",
       "inputSchema": {
         "properties": {
           "domain": {
@@ -50,7 +50,7 @@
       "name": "get_gateway_routes"
     },
     {
-      "description": "Read a policy package's access rules, in order, a page at a time.\n\n`offset` and `limit` (1-200) page through the rules; `total` is the full\ncount. Object references are resolved to names.\n",
+      "description": "Read a policy package's access rules, in order, a page at a time.\n\n`offset` and `limit` (1-200) page through the rules; `total` is the full\ncount. Object references are resolved to names.",
       "inputSchema": {
         "properties": {
           "domain": {
@@ -82,7 +82,7 @@
       "name": "get_rulebase"
     },
     {
-      "description": "List the Check Point domains (CMAs) on the management server.\n\nReturns each domain's name and comment. Use a name from here as the\n`domain` argument of every other tool.\n",
+      "description": "List the Check Point domains (CMAs) on the management server.\n\nReturns each domain's name and comment. Use a name from here as the\n`domain` argument of every other tool.",
       "inputSchema": {
         "properties": {},
         "title": "list_domainsArguments",
@@ -91,7 +91,7 @@
       "name": "list_domains"
     },
     {
-      "description": "List a domain's gateways and clusters with their health at a glance.\n\nEach device has version, blades, SIC state (per member for clusters),\npolicy package, install status (insync, pending or unknown) and an\n`issues` list of problems found, such as a member whose SIC is not\ncommunicating or a package changed since its last install.\n",
+      "description": "List a domain's gateways and clusters with their health at a glance.\n\nEach device has version, blades, SIC state (per member for clusters),\npolicy package, install status (insync, pending or unknown) and an\n`issues` list of problems found, such as a member whose SIC is not\ncommunicating or a package changed since its last install.",
       "inputSchema": {
         "properties": {
           "domain": {
@@ -125,7 +125,7 @@
       "name": "list_packages"
     },
     {
-      "description": "Check the management layer: each configured MDS, SmartEvent and log server.\n\nStatus is healthy, standby (an MDS that answers but is not active),\nreachable (port open but the API refused) or unreachable.\n",
+      "description": "Check the management layer: each configured MDS, SmartEvent and log server.\n\nStatus is healthy, standby (an MDS that answers but is not active),\nreachable (port open but the API refused) or unreachable.",
       "inputSchema": {
         "properties": {},
         "title": "management_healthArguments",
@@ -134,7 +134,7 @@
       "name": "management_health"
     },
     {
-      "description": "What is waiting for a policy install in a domain.\n\nReturns each gateway's install status (insync, pending, unknown) with its\npolicy package, and the changes made in the last `from_days` days (1-365)\ngrouped by kind: access rules, NAT rules, address objects, services.\n",
+      "description": "What is waiting for a policy install in a domain.\n\nReturns each gateway's install status (insync, pending, unknown) with its\npolicy package, and the changes made in the last `from_days` days (1-365)\ngrouped by kind: access rules, NAT rules, address objects, services.",
       "inputSchema": {
         "properties": {
           "domain": {
@@ -156,7 +156,7 @@
       "name": "pending_installs"
     },
     {
-      "description": "Run chkHealth's rule hygiene checks on one policy package.\n\nChecks (all by default): unnamed, unlogged, shadow, disabled, expired,\nunhit, redundant, over_permissive, broken_refs. Returns a count per check\nand each finding with its rule number, name and detail. Findings are\nevidence for an engineer's review, not changes to make blindly.\n",
+      "description": "Run chkHealth's rule hygiene checks on one policy package.\n\nChecks (all by default): unnamed, unlogged, shadow, disabled, expired,\nunhit, redundant, over_permissive, broken_refs. Returns a count per check\nand each finding with its rule number, name and detail. Findings are\nevidence for an engineer's review, not changes to make blindly.",
       "inputSchema": {
         "properties": {
           "checks": {
@@ -193,7 +193,7 @@
       "name": "run_hygiene"
     },
     {
-      "description": "Find network objects, groups and services whose name or address matches.\n\n`query` is matched by Check Point's own filter (name, IP or comment);\n`limit` caps results (1-50).\n",
+      "description": "Find network objects, groups and services whose name or address matches.\n\n`query` is matched by Check Point's own filter (name, IP or comment);\n`limit` caps results (1-50).",
       "inputSchema": {
         "properties": {
           "domain": {
@@ -220,7 +220,7 @@
       "name": "search_objects"
     },
     {
-      "description": "Where an object (host, network, group or service) is used, by exact name.\n\nReturns the access rules that reference it directly, with package, rule\nnumber and the columns it appears in, the groups that contain it, and the\nNAT rules that use it. Rules that use it only through a group are found by\nasking again for each group. `unused` is true when nothing references it.\n",
+      "description": "Where an object (host, network, group or service) is used, by exact name.\n\nReturns the access rules that reference it directly, with package, rule\nnumber and the columns it appears in, the groups that contain it, and the\nNAT rules that use it. Rules that use it only through a group are found by\nasking again for each group. `unused` is true when nothing references it.",
       "inputSchema": {
         "properties": {
           "domain": {

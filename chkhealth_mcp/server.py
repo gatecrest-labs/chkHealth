@@ -22,6 +22,7 @@ Run it with ``python -m chkhealth_mcp`` from the repository root.
 from __future__ import annotations
 
 import functools
+import inspect
 import os
 import re
 import secrets
@@ -179,6 +180,9 @@ def _tool(fn: Callable[..., dict]) -> Callable[..., dict]:
             print(f"chkhealth_mcp: {fn.__name__} failed: {exc!r}", file=sys.stderr)
             return _error("internal_error", f"Unexpected error ({type(exc).__name__})")
 
+    # Python 3.13 dedents docstrings and earlier versions do not; clean them so
+    # every version gives Claude (and the eval mocks) the same descriptions.
+    wrapper.__doc__ = inspect.cleandoc(fn.__doc__ or "")
     return wrapper
 
 
