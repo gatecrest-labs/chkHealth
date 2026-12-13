@@ -144,6 +144,28 @@ can schedule a report by email (Admin → Config Delta jobs).
 `DEMO_MODE=true` runs every page above on a synthetic Provider-1. See
 [demo.md](demo.md).
 
+## 4tExecutive feed
+
+`GET /external/api/executive/summary` gives the
+[4tExecutive](https://github.com/gatecrest-labs/4tExecutive) board a fleet
+summary with system `chkhealth`: gateway SIC trust, pending installs, Gaia
+versions, total rules, domain count, Rule Hygiene findings from scheduled jobs
+and management-server health, each with when it was collected. It reads only
+the caches the dashboard already keeps, so a poll never calls the management
+server. It is off until `EXECUTIVE_API_TOKEN` is set and works in demo mode.
+See [api-reference.md](api-reference.md#4texecutive-feed).
+
+## Claude plugin
+
+A read-only MCP server (`python -m chkhealth_mcp`) and Claude Code plugin give
+Claude eleven tools over the same Check Point client: domains, management
+health, gateways and clusters with computed issues, interfaces, routes and BGP,
+packages, the rulebase, Rule Hygiene, object search, where-used and pending
+installs. A guard refuses any command that is not `show-*`, `where-used` or
+Gaia `show-*` before it is sent. Four skills turn the tools into answers:
+`gateway-health`, `hygiene-review`, `pending-installs` and `where-used`. See
+[claude-plugin.md](claude-plugin.md).
+
 ## Admin
 
 Admin-only tab. Accessible only to users with the `admin` role.

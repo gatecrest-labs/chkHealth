@@ -83,6 +83,15 @@ add_header X-Frame-Options "DENY" always;
 
 ---
 
+## 4tExecutive Feed Token
+
+- `GET /external/api/executive/summary` stays off (it answers 503) until `EXECUTIVE_API_TOKEN` is set to at least 32 characters.
+- Generate the token with `python -c "import secrets; print(secrets.token_hex(32))"`, keep it in `.env` or your secret store, and give the same value only to 4tExecutive.
+- The feed carries gateway names and counts but no credentials or rule contents. Allow only the 4tExecutive server to reach it if your network allows.
+- To rotate, set a new token in both places and restart chkHealth.
+
+---
+
 ## CSRF Protection
 
 CSRF tokens are automatically enforced on all state-mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`). No configuration is required. Do not disable `WTF_CSRF_ENABLED` in production.
