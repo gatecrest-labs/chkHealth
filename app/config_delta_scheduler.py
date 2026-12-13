@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Optional
@@ -12,7 +13,11 @@ from app.atomic_io import atomic_write_json
 from app.cp_helpers import make_client
 from app.smtp_client import send_email
 
-_JOBS_PATH = Path(__file__).parent.parent / "config_delta_jobs.json"
+_JOBS_PATH = Path(
+    os.environ.get(
+        "CONFIG_DELTA_JOBS_FILE", str(Path(__file__).parent.parent / "config_delta_jobs.json")
+    )
+)
 _SMTP_PATH = Path(__file__).parent.parent / "smtp_config.json"
 
 

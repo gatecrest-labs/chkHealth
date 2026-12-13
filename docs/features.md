@@ -112,6 +112,38 @@ The table can be filtered by name/version/OS or by device type using the **All T
 
 ---
 
+## Rule Hygiene
+
+Pick a domain and a policy package and run any of nine checks on its access rules:
+
+| Check | Flags |
+|---|---|
+| `unnamed` | rules with no name or no comment |
+| `unlogged` | rules whose track is None |
+| `shadow` | rules hidden by a broader rule above them |
+| `disabled` | disabled rules |
+| `expired` | rules limited by a time object (check whether it has expired) |
+| `unhit` | rules with a zero hit count |
+| `redundant` | rules that repeat the scope of an earlier rule |
+| `over_permissive` | accept rules with two or more of source, destination and service set to Any |
+| `broken_refs` | rules that still reference a deleted object |
+
+Admins can schedule a run across a domain and have the findings emailed as CSV
+(Admin → Hygiene jobs).
+
+## Config Delta
+
+Per domain, lists each gateway with its policy package and whether the
+installed policy matches the database (in sync or pending). For a pending
+gateway, loads the changes published since the last install, grouped into
+access rules, address objects, NAT rules, services and system objects. Admins
+can schedule a report by email (Admin → Config Delta jobs).
+
+## Demo mode
+
+`DEMO_MODE=true` runs every page above on a synthetic Provider-1. See
+[demo.md](demo.md).
+
 ## Admin
 
 Admin-only tab. Accessible only to users with the `admin` role.

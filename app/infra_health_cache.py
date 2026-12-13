@@ -114,6 +114,11 @@ def _poll_mls(host: str, label: str) -> dict:
         "cpu_pct": None,
         "mem_pct": None,
     }
+    from app.config import Config
+
+    if Config.DEMO_MODE:
+        entry["status"] = "healthy"  # synthetic log server: no socket opened
+        return entry
     try:
         conn = socket.create_connection((host, 443), timeout=5)
         conn.close()
