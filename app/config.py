@@ -36,6 +36,10 @@ class Config:
     )
     MAX_CONTENT_LENGTH = int(os.environ.get("MAX_CONTENT_LENGTH", str(4 * 1024 * 1024)))
 
+    # Bearer token 4tExecutive sends to GET /external/api/executive/summary.
+    # Unset (or under 32 characters) keeps that endpoint switched off.
+    EXECUTIVE_API_TOKEN = os.environ.get("EXECUTIVE_API_TOKEN", "")
+
     CP_MDS_PRIMARY = os.environ.get("CP_MDS_PRIMARY", "")
     CP_MDS_SECONDARY = os.environ.get("CP_MDS_SECONDARY", "")
     CP_MDS_3 = os.environ.get("CP_MDS_3", "")

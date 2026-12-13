@@ -95,6 +95,12 @@ By default all runtime data files live in the project root. Override these in `.
 
 > In the container setup from the README, the first four are overridden to `/app/data/` so they land on the mounted volume instead of inside the container image.
 
+### 4tExecutive feed
+
+| Variable | Default | Description |
+|---|---|---|
+| `EXECUTIVE_API_TOKEN` | _(empty)_ | Bearer token 4tExecutive sends to `GET /external/api/executive/summary`. At least 32 characters; empty or shorter keeps the endpoint off (it answers 503). Generate one with `python -c "import secrets; print(secrets.token_hex(32))"` and store the same value as the source's token in 4tExecutive. See [api-reference.md](api-reference.md#4texecutive-feed). |
+
 ### Claude plugin (MCP server)
 
 | Variable | Default | Description |

@@ -57,19 +57,48 @@ expect:
       "install_status": "pending",
       "ip": "198.51.100.200",
       "name": "HQ-DC-CL01",
-      "policy_package": "HQ_DC_Policy"
+      "policy_package": "HQ_DC_Policy",
+      "type": "simple-cluster",
+      "units": [
+        {
+          "name": "hq-dc-fw01a",
+          "sic_state": "communicating"
+        },
+        {
+          "name": "hq-dc-fw01b",
+          "sic_state": "communicating"
+        }
+      ]
     },
     {
       "install_status": "insync",
       "ip": "198.51.100.205",
       "name": "HQ-INET-CL01",
-      "policy_package": "HQ_Internet_Policy"
+      "policy_package": "HQ_Internet_Policy",
+      "type": "simple-cluster",
+      "units": [
+        {
+          "name": "hq-inet-fw01a",
+          "sic_state": "communicating"
+        },
+        {
+          "name": "hq-inet-fw01b",
+          "sic_state": "not communicating"
+        }
+      ]
     },
     {
       "install_status": "insync",
       "ip": "198.51.100.210",
       "name": "HQ-MGMT-GW01",
-      "policy_package": "HQ_DC_Policy"
+      "policy_package": "HQ_DC_Policy",
+      "type": "simple-gateway",
+      "units": [
+        {
+          "name": "HQ-MGMT-GW01",
+          "sic_state": "communicating"
+        }
+      ]
     }
   ],
   "pending_gateways": [

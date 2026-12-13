@@ -397,3 +397,55 @@ All endpoints in this section require the `admin` role.
 | `PUT` | `/admin/api/settings` `*` | Update settings. Body: `{"key": value, ...}` |
 
 **All mutating endpoints require a valid CSRF token** (`X-CSRF-Token` header or `csrf_token` form field). Obtain the token from the session after login.
+
+## 4tExecutive feed
+
+### `GET /external/api/executive/summary`
+
+A fleet summary for the [4tExecutive](https://github.com/gatecrest-labs/4tExecutive) board, which polls it as a source with system `chkhealth`. It needs no browser session: send `Authorization: Bearer <EXECUTIVE_API_TOKEN>`. With no token configured it answers `503`; a missing or wrong token gets `401`. It only reads the caches the dashboard already keeps, so a poll never calls the management server. Responses carry `Cache-Control: no-store`.
+
+`schema_version` 2 is the suite's contract with a top-level `freshness` map. A value is `null` until its cache has filled once (after a restart, or before the first hourly job). 4tExecutive shows `null` as "No data yet", where `0` would read as a real count.
+
+```json
+{
+  "schema_version": 2,
+  "system": "chkhealth",
+  "gateways_total": 14,
+  "gateways_communicating": 13,
+  "gateways_sic_unknown": 0,
+  "gateway_sic_ok_pct": 92.9,
+  "pending_install_count": 2,
+  "sic_problems": [{"device": "hq-inet-fw01b", "domain": "HQ-Datacenter", "sic_state": "not communicating"}],
+  "pending_installs": [{"gateway": "HQ-DC-CL01", "domain": "HQ-Datacenter", "policy_package": "HQ_DC_Policy"}],
+  "domain_count": 3,
+  "rule_count_total": 29,
+  "version_breakdown": {"R81.20": {"count": 5, "eol": false}},
+  "rule_hygiene": {"rule_findings_total": 42, "jobs_reporting": 2, "collected_at": "2026-12-12T06:00:00Z"},
+  "infra": [{"label": "MDS Primary", "role": "MDS", "hostname": "mds-primary", "status": "green", "state": "healthy",
+             "ha_role": "primary", "cpu": 12, "mem": 41, "disk_pct": null, "version": "R81.20"}],
+  "freshness": {
+    "gateway_status": "2026-12-13T17:36:56+00:00",
+    "version_breakdown": "2026-12-13T17:37:01+00:00",
+    "rule_count": "2026-12-13T17:37:21+00:00",
+    "rule_hygiene": "2026-12-12T06:00:00Z",
+    "infra": "2026-12-13T17:37:01+00:00"
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `gateways_total` | Physical gateways: each simple gateway, and each member of a cluster. Management and log servers are left out. |
+| `gateways_communicating` | Of those, the ones whose SIC state is `communicating`. |
+| `gateways_sic_unknown` | Ones the management server reported no SIC state for. They are left out of `gateway_sic_ok_pct` rather than counted as failures. |
+| `gateway_sic_ok_pct` | `gateways_communicating` as a percentage of gateways with a known SIC state. |
+| `pending_install_count` | Gateways and clusters whose last policy installation did not succeed. A gateway with no installation status is not counted. |
+| `sic_problems`, `pending_installs` | The devices behind those counts, sorted by domain, at most 50 each. |
+| `rule_count_total` | Total rules from the hourly dashboard job. |
+| `version_breakdown` | Gaia version to device count. `eol` is always `false`: chkHealth keeps no Check Point support-date table. |
+| `rule_hygiene` | Findings from the newest successful run of each scheduled Rule Hygiene job, summed; `null` when no job has run. Jobs that cover the same packages are counted twice. |
+| `infra` | Management servers, SmartEvent and log servers from the dashboard health check, in the shape 4tExecutive's infrastructure card reads. `status` is `green` (healthy, or a standby MDS), `amber` (the port answers but the API does not) or `red` (unreachable); `state` keeps chkHealth's own word. |
+| `freshness` | When each part was collected; `gateway_status` is the oldest of the per-domain refreshes. |
+
+The SIC fields come from `show-gateways-and-servers` with full details. As with the other gateway-status fields, confirm on a live MDS that `sic-state` is present on gateways and on each `cluster-members` entry; where it is missing the device counts as unknown, never as a failure.
+
