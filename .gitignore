@@ -105,3 +105,6 @@ docs/superpowers/
 sso_public_key.pem
 groups.json.lock
 .claude/worktrees/
+
+# Plugin eval runs (claude plugin eval)
+evals/results/

@@ -1,0 +1,245 @@
+{
+  "tools": [
+    {
+      "description": "One gateway or cluster in detail: health summary plus its interfaces.\n\nInterfaces come live from Gaia on the gateway (for a cluster, the\nhighest-priority member with SIC communicating). When Gaia cannot be\nreached, the interfaces configured in the management database are returned\ninstead and `interfaces.source` says \"management\".\n",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "name"
+        ],
+        "title": "get_gatewayArguments",
+        "type": "object"
+      },
+      "name": "get_gateway"
+    },
+    {
+      "description": "A gateway's routing table and BGP peers, read live from Gaia.\n\nRoutes need R81.20 or later; BGP peer state needs R82. `limit` caps the\nroutes returned (1-500); `protocol_counts` always covers the whole table.\n",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "name"
+        ],
+        "title": "get_gateway_routesArguments",
+        "type": "object"
+      },
+      "name": "get_gateway_routes"
+    },
+    {
+      "description": "Read a policy package's access rules, in order, a page at a time.\n\n`offset` and `limit` (1-200) page through the rules; `total` is the full\ncount. Object references are resolved to names.\n",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "package": {
+            "title": "Package",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "package"
+        ],
+        "title": "get_rulebaseArguments",
+        "type": "object"
+      },
+      "name": "get_rulebase"
+    },
+    {
+      "description": "List the Check Point domains (CMAs) on the management server.\n\nReturns each domain's name and comment. Use a name from here as the\n`domain` argument of every other tool.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_domainsArguments",
+        "type": "object"
+      },
+      "name": "list_domains"
+    },
+    {
+      "description": "List a domain's gateways and clusters with their health at a glance.\n\nEach device has version, blades, SIC state (per member for clusters),\npolicy package, install status (insync, pending or unknown) and an\n`issues` list of problems found, such as a member whose SIC is not\ncommunicating or a package changed since its last install.\n",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "list_gatewaysArguments",
+        "type": "object"
+      },
+      "name": "list_gateways"
+    },
+    {
+      "description": "List a domain's policy packages and the access layers in each.",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "list_packagesArguments",
+        "type": "object"
+      },
+      "name": "list_packages"
+    },
+    {
+      "description": "Check the management layer: each configured MDS, SmartEvent and log server.\n\nStatus is healthy, standby (an MDS that answers but is not active),\nreachable (port open but the API refused) or unreachable.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "management_healthArguments",
+        "type": "object"
+      },
+      "name": "management_health"
+    },
+    {
+      "description": "What is waiting for a policy install in a domain.\n\nReturns each gateway's install status (insync, pending, unknown) with its\npolicy package, and the changes made in the last `from_days` days (1-365)\ngrouped by kind: access rules, NAT rules, address objects, services.\n",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "from_days": {
+            "default": 30,
+            "title": "From Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "pending_installsArguments",
+        "type": "object"
+      },
+      "name": "pending_installs"
+    },
+    {
+      "description": "Run chkHealth's rule hygiene checks on one policy package.\n\nChecks (all by default): unnamed, unlogged, shadow, disabled, expired,\nunhit, redundant, over_permissive, broken_refs. Returns a count per check\nand each finding with its rule number, name and detail. Findings are\nevidence for an engineer's review, not changes to make blindly.\n",
+      "inputSchema": {
+        "properties": {
+          "checks": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Checks"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "package": {
+            "title": "Package",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "package"
+        ],
+        "title": "run_hygieneArguments",
+        "type": "object"
+      },
+      "name": "run_hygiene"
+    },
+    {
+      "description": "Find network objects, groups and services whose name or address matches.\n\n`query` is matched by Check Point's own filter (name, IP or comment);\n`limit` caps results (1-50).\n",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "query"
+        ],
+        "title": "search_objectsArguments",
+        "type": "object"
+      },
+      "name": "search_objects"
+    },
+    {
+      "description": "Where an object (host, network, group or service) is used, by exact name.\n\nReturns the access rules that reference it directly, with package, rule\nnumber and the columns it appears in, the groups that contain it, and the\nNAT rules that use it. Rules that use it only through a group are found by\nasking again for each group. `unused` is true when nothing references it.\n",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "object_name": {
+            "title": "Object Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "object_name"
+        ],
+        "title": "where_usedArguments",
+        "type": "object"
+      },
+      "name": "where_used"
+    }
+  ]
+}

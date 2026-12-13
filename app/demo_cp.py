@@ -1177,7 +1177,42 @@ def _where_used(uid: str, domain: str | None) -> dict:
                         "rule-columns": columns,
                     }
                 )
-    return {"used-directly": {"total": len(found), "access-control-rules": found}}
+    groups = [
+        _ref(obj["name"])
+        for obj in OBJECTS.values()
+        if obj["type"] in ("group", "service-group")
+        and any(OBJECTS.get(m, {}).get("uid") == uid for m in obj["members"])
+    ]
+    nat = []
+    for package in DOMAIN_PACKAGES.get(domain or "", []):
+        for rule in _nat_rulebase(package):
+            columns = [
+                col
+                for col in (
+                    "original-source",
+                    "original-destination",
+                    "translated-source",
+                    "translated-destination",
+                )
+                if rule[col].get("uid") == uid
+            ]
+            if columns:
+                nat.append(
+                    {
+                        "rule": {"uid": rule["uid"], "name": ""},
+                        "position": str(rule["rule-number"]),
+                        "package": {"name": package, "domain": {"name": domain}},
+                        "rule-columns": columns,
+                    }
+                )
+    return {
+        "used-directly": {
+            "total": len(found) + len(groups) + len(nat),
+            "access-control-rules": found,
+            "objects": groups,
+            "nat-rules": nat,
+        }
+    }
 
 
 def _changes(domain: str | None) -> dict:

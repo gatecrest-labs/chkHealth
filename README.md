@@ -17,6 +17,7 @@ A read-only web dashboard for **Check Point Provider-1 (MDS)** environments.
 - **Config Delta** — which gateways have changes waiting to be installed, and what changed, by domain, with scheduled email reports
 - **Admin** — local user management, group-based access control, application logs
 - **Demo mode** — the whole app on a synthetic Provider-1, no Check Point server needed
+- **Claude plugin** — read-only Check Point tools and skills for Claude Code: gateway health, hygiene reviews, pending installs and where-used
 
 ## Try it with demo data
 
@@ -45,6 +46,23 @@ are from the documentation ranges (192.0.2.0/24, 198.51.100.0/24,
 203.0.113.0/24) and all host names end in `.demo.invalid`. Never set
 `DEMO_MODE` on a production instance: it replaces your Check Point settings and
 sign-ins. See [docs/demo.md](docs/demo.md) for what the demo contains.
+
+## Use it from Claude
+
+chkHealth is also a Claude Code plugin. Claude gets read-only tools for
+gateway and cluster health, rule hygiene, changes waiting for install and
+object where-used, plus skills that turn them into a ranked answer. It can't
+change policy, objects or gateways: every API call is checked against a
+read-only list before it is sent. Demo mode is on until you give it an MDS and
+a read-only API key.
+
+```text
+/plugin marketplace add gatecrest-labs/chkhealth
+/plugin install chkhealth@gatecrest-labs-chkhealth
+```
+
+Then ask, for example, "How are the firewalls in HQ-Datacenter looking?" See
+[docs/claude-plugin.md](docs/claude-plugin.md).
 
 ## Screenshots
 

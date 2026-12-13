@@ -1,0 +1,12 @@
+{
+  "name": "gatecrest-labs-chkhealth",
+  "description": "Gatecrest Labs' Check Point plugin for Claude.",
+  "owner": { "name": "Gatecrest Labs" },
+  "plugins": [
+    {
+      "name": "chkhealth",
+      "source": "./",
+      "description": "Read-only Check Point health, hygiene, install and where-used tools and skills."
+    }
+  ]
+}

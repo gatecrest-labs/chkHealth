@@ -95,6 +95,12 @@ By default all runtime data files live in the project root. Override these in `.
 
 > In the container setup from the README, the first four are overridden to `/app/data/` so they land on the mounted volume instead of inside the container image.
 
+### Claude plugin (MCP server)
+
+| Variable | Default | Description |
+|---|---|---|
+| `CHKHEALTH_MCP_DOMAINS` | _(empty)_ | Comma-separated domains the `chkhealth_mcp` server may read; others are refused. Empty means every domain the API key can see. The web app ignores it. See [claude-plugin.md](claude-plugin.md). |
+
 ### Demo mode
 
 | Variable | Default | Description |
