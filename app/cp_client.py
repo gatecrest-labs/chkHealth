@@ -326,10 +326,38 @@ class CPClient:
             status = "unknown"
         return {
             "name": gw.get("name", ""),
+            "type": gw.get("type", ""),
             "ip": ip,
             "policy_package": pkg,
             "install_status": status,
+            "units": self._sic_units(gw),
         }
+
+    @staticmethod
+    def _sic_units(gw: dict) -> list[dict]:
+        """One entry per physical device: the gateway itself, or each cluster member.
+
+        FIELD VERIFICATION REQUIRED: confirm on a live MDS that a full
+        `show-gateways-and-servers` carries `sic-state` on gateways and on
+        each entry of `cluster-members`. Where it is missing the state is
+        reported as "" (unknown), never as a failure.
+        """
+        members = gw.get("cluster-members")
+        if isinstance(members, list) and members:
+            return [
+                {
+                    "name": str(m.get("name", "")),
+                    "sic_state": str(m.get("sic-state", "")).lower(),
+                }
+                for m in members
+                if isinstance(m, dict)
+            ]
+        return [
+            {
+                "name": str(gw.get("name", "")),
+                "sic_state": str(gw.get("sic-state", "")).lower(),
+            }
+        ]
 
     def get_pending_changes(self, from_days: int = 30) -> dict:
         """Return structured pending changes from show-changes.

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login — check.health</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=6">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=9">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}());</script>
 </head>
 <body class="login-body">
@@ -14,6 +14,18 @@
         <img src="{{ url_for('static', filename='img/chkhealth-logo-light.png') }}" alt="chkHealth" class="login-logo">
       </h1>
       <p class="login-subtitle">Check Point Provider-1 Dashboard</p>
+
+      {% if demo_mode %}
+      <div class="demo-login" role="note">
+        <strong>Demo mode</strong>: synthetic data, no real firewalls.
+        <ul>
+          {% for name, role in demo_users %}
+          <li><code>{{ name }}</code> ({{ role }})</li>
+          {% endfor %}
+        </ul>
+        Password for both: <code>{{ demo_password }}</code>
+      </div>
+      {% endif %}
 
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}

@@ -3,6 +3,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+DEMO_MODE = os.environ.get("DEMO_MODE", "").strip().lower() in ("1", "true", "yes")
+if DEMO_MODE:
+    # Point every host at the synthetic Provider-1 and every data file at a
+    # throwaway folder before the settings below are read. See app/demo.py.
+    from app.demo import prepare_environment
+
+    prepare_environment()
+
 
 def _require_secret_key() -> str:
     val = os.environ.get("SECRET_KEY", "")
@@ -15,6 +23,7 @@ def _require_secret_key() -> str:
 
 
 class Config:
+    DEMO_MODE = DEMO_MODE
     SECRET_KEY = _require_secret_key()
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
@@ -26,6 +35,10 @@ class Config:
         os.environ.get("SESSION_ABSOLUTE_LIFETIME", str(10 * 3600))
     )
     MAX_CONTENT_LENGTH = int(os.environ.get("MAX_CONTENT_LENGTH", str(4 * 1024 * 1024)))
+
+    # Bearer token 4tExecutive sends to GET /external/api/executive/summary.
+    # Unset (or under 32 characters) keeps that endpoint switched off.
+    EXECUTIVE_API_TOKEN = os.environ.get("EXECUTIVE_API_TOKEN", "")
 
     CP_MDS_PRIMARY = os.environ.get("CP_MDS_PRIMARY", "")
     CP_MDS_SECONDARY = os.environ.get("CP_MDS_SECONDARY", "")

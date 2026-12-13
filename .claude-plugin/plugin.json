@@ -1,0 +1,81 @@
+{
+  "name": "chkhealth",
+  "displayName": "chkHealth for Check Point",
+  "version": "0.1.0",
+  "description": "Read-only Check Point tools and skills for Claude: gateway and cluster health, rule hygiene reviews, changes waiting for a policy install, and object where-used, read from a Multi-Domain (Provider-1) management server. It cannot change policy, objects or gateways.",
+  "author": { "name": "Gatecrest Labs" },
+  "homepage": "https://github.com/gatecrest-labs/chkhealth",
+  "repository": "https://github.com/gatecrest-labs/chkhealth",
+  "license": "MIT",
+  "keywords": ["check-point", "firewall", "mds", "provider-1", "rule-hygiene", "read-only"],
+  "skills": [
+    "./.claude/skills/gateway-health",
+    "./.claude/skills/hygiene-review",
+    "./.claude/skills/pending-installs",
+    "./.claude/skills/where-used"
+  ],
+  "mcpServers": {
+    "chkhealth": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--frozen",
+        "--no-dev",
+        "--extra",
+        "mcp",
+        "python",
+        "-m",
+        "chkhealth_mcp"
+      ],
+      "env": {
+        "DEMO_MODE": "${user_config.demo_mode}",
+        "CP_MDS_PRIMARY": "${user_config.mds_primary}",
+        "CP_MDS_SECONDARY": "${user_config.mds_secondary}",
+        "CP_API_KEY": "${user_config.api_key}",
+        "CP_VERIFY_SSL": "${user_config.verify_ssl}",
+        "CHKHEALTH_MCP_DOMAINS": "${user_config.domains}"
+      }
+    }
+  },
+  "userConfig": {
+    "demo_mode": {
+      "type": "boolean",
+      "title": "Demo mode",
+      "description": "Answer from chkHealth's synthetic Provider-1 instead of a real management server. Turn it off and fill in the fields below to read a real one.",
+      "default": true
+    },
+    "mds_primary": {
+      "type": "string",
+      "title": "Primary MDS",
+      "description": "Host name or address of the primary Multi-Domain Server. Ignored in demo mode.",
+      "default": ""
+    },
+    "mds_secondary": {
+      "type": "string",
+      "title": "Secondary MDS (optional)",
+      "description": "Failover Multi-Domain Server, tried when the primary does not answer.",
+      "default": ""
+    },
+    "api_key": {
+      "type": "string",
+      "title": "Check Point API key",
+      "description": "API key of a read-only management administrator. Stored in your system's secure credential store, never in a file.",
+      "sensitive": true,
+      "default": ""
+    },
+    "verify_ssl": {
+      "type": "boolean",
+      "title": "Verify the MDS certificate",
+      "description": "Leave on unless your MDS uses a certificate your machine does not trust.",
+      "default": true
+    },
+    "domains": {
+      "type": "string",
+      "title": "Allowed domains (optional)",
+      "description": "Comma-separated domains Claude may read. Empty means every domain the API key can see.",
+      "default": ""
+    }
+  }
+}

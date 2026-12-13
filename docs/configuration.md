@@ -90,5 +90,26 @@ By default all runtime data files live in the project root. Override these in `.
 | `GROUPS_FILE` | `groups.json` | Group definitions and access rules |
 | `APP_SETTINGS_FILE` | `app_settings.json` | Persistent key/value application settings |
 | `METRICS_DB_PATH` | `metrics.db` | SQLite database for gateway count history |
+| `CONFIG_DELTA_JOBS_FILE` | `config_delta_jobs.json` | Scheduled Config Delta email jobs |
+| `RULE_HYGIENE_JOBS_FILE` | `rule_hygiene_jobs.json` | Scheduled Rule Hygiene email jobs |
 
-> In the container setup from the README, all four are overridden to `/app/data/` so they land on the mounted volume instead of inside the container image.
+> In the container setup from the README, the first four are overridden to `/app/data/` so they land on the mounted volume instead of inside the container image.
+
+### 4tExecutive feed
+
+| Variable | Default | Description |
+|---|---|---|
+| `EXECUTIVE_API_TOKEN` | _(empty)_ | Bearer token 4tExecutive sends to `GET /external/api/executive/summary`. At least 32 characters; empty or shorter keeps the endpoint off (it answers 503). Generate one with `python -c "import secrets; print(secrets.token_hex(32))"` and store the same value as the source's token in 4tExecutive. See [api-reference.md](api-reference.md#4texecutive-feed). |
+
+### Claude plugin (MCP server)
+
+| Variable | Default | Description |
+|---|---|---|
+| `CHKHEALTH_MCP_DOMAINS` | _(empty)_ | Comma-separated domains the `chkhealth_mcp` server may read; others are refused. Empty means every domain the API key can see. The web app ignores it. See [claude-plugin.md](claude-plugin.md). |
+
+### Demo mode
+
+| Variable | Default | Description |
+|---|---|---|
+| `DEMO_MODE` | `false` | `true` runs on a synthetic Provider-1 and replaces the Check Point, sign-in and file-path settings above. Never set it on a real instance. See [demo.md](demo.md). |
+| `DEMO_DATA_DIR` | `<tmp>/chkhealth-demo` | Throwaway folder for demo users, groups, metrics and the generated `SECRET_KEY` |

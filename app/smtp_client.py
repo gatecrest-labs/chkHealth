@@ -29,6 +29,10 @@ def send_email(
     attachment_mime: Optional[str] = None,
     config_path: Path = _DEFAULT_CONFIG_PATH,
 ) -> None:
+    from app.config import Config
+
+    if Config.DEMO_MODE:
+        raise RuntimeError("Demo mode does not send email.")
     cfg = load_smtp_config(config_path)
 
     msg = MIMEMultipart("mixed")

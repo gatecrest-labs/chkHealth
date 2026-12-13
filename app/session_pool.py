@@ -49,6 +49,17 @@ def list_cached_keys() -> list[dict]:
         return [{"host": h, "domain": d or None} for h, d in _sids]
 
 
+def _new_client(host: str, api_key: str, verify_ssl: bool, timeout: int) -> CPClient:
+    from app.config import Config
+
+    if Config.DEMO_MODE:
+        # Synthetic Provider-1, answered in-process. Refuses any real host.
+        from app.demo_cp import DemoCPClient
+
+        return DemoCPClient(host, api_key, verify_ssl, timeout)
+    return CPClient(host, api_key, verify_ssl, timeout)
+
+
 def connect(
     host: str,
     api_key: str,
@@ -64,7 +75,7 @@ def connect(
     triggers a single transparent re-authentication before propagating the
     error to the caller.
     """
-    client = CPClient(host, api_key, verify_ssl, timeout)
+    client = _new_client(host, api_key, verify_ssl, timeout)
     cached = _get(host, domain)
     if cached:
         client._sid = cached
