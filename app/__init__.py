@@ -15,6 +15,7 @@ _BLUEPRINT_MODULES = [
     "app.routes.device_review_routes",
     "app.routes.config_delta_routes",
     "app.routes.hygiene_routes",
+    "app.routes.external_api_routes",
 ]
 
 

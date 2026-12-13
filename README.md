@@ -17,6 +17,7 @@ A read-only web dashboard for **Check Point Provider-1 (MDS)** environments.
 - **Config Delta** — which gateways have changes waiting to be installed, and what changed, by domain, with scheduled email reports
 - **Admin** — local user management, group-based access control, application logs
 - **Demo mode** — the whole app on a synthetic Provider-1, no Check Point server needed
+- **4tExecutive feed** — a token-protected fleet summary (gateway SIC trust, pending installs, versions, rules, management health) for the 4tExecutive board
 - **Claude plugin** — read-only Check Point tools and skills for Claude Code: gateway health, hygiene reviews, pending installs and where-used
 
 ## Try it with demo data
