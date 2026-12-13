@@ -62,6 +62,11 @@ def create_app(test_config: dict | None = None) -> Flask:
     def _security_filters():
         if request.endpoint == "health.healthz":
             return None
+        if app.config.get("DEMO_MODE"):
+            from app.demo import BLOCKED_MESSAGE, blocked_write
+
+            if blocked_write(request.method, request.path):
+                return jsonify({"error": BLOCKED_MESSAGE}), 403
         ensure_csrf_token()
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
             if request.endpoint == "static":
@@ -118,6 +123,12 @@ def create_app(test_config: dict | None = None) -> Flask:
         app.register_blueprint(mod.bp)
 
     _groups.KNOWN_TABS.update(registry.known_tabs())
+
+    if app.config.get("DEMO_MODE"):
+        from app.demo import activate as _demo_activate
+
+        _demo_activate(_groups.KNOWN_TABS)
+        app.logger.warning("DEMO MODE: synthetic Check Point data, changes disabled")
 
     from app.sso_verify import APP_ID, verify_service_token
     from app.tsuite_adapter import create_blueprint, session_checker_from_env
@@ -218,9 +229,15 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.context_processor
     def _inject_nav():
+        from app.demo import DEMO_PASSWORD, DEMO_USERS
+
+        demo = bool(app.config.get("DEMO_MODE"))
         return {
             "nav_registry": registry.get_registry(),
             "csrf_token": session.get("_csrf_token", ""),
+            "demo_mode": demo,
+            "demo_users": DEMO_USERS if demo else (),
+            "demo_password": DEMO_PASSWORD if demo else "",
         }
 
     @app.route("/")

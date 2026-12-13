@@ -248,3 +248,10 @@ canvas { display: block; }
 [data-theme="dark"] .fw-row-degraded td    { background: rgba(251,191,36,.08); }
 [data-theme="dark"] .fw-row-degraded:hover td { background: rgba(251,191,36,.15); }
 [data-theme="dark"] .member-down td        { background: rgba(248,113,113,.08); }
+
+/* ── Demo mode ─────────────────────────────────────────────────────────── */
+.demo-banner { background: #fff3cd; color: #664d03; border-bottom: 1px solid #ffe69c; padding: .45rem 1rem; font-size: .85rem; text-align: center; }
+.demo-login { background: #fff3cd; color: #664d03; border: 1px solid #ffe69c; border-radius: 4px; padding: .65rem 1rem; margin-bottom: 1rem; font-size: .85rem; }
+.demo-login ul { margin: .35rem 0; padding-left: 1.2rem; }
+[data-theme="dark"] .demo-banner,
+[data-theme="dark"] .demo-login { background: #3b2f05; color: #fde68a; border-color: #713f12; }

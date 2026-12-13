@@ -11,6 +11,7 @@ import datetime
 import fcntl
 import io
 import json
+import os
 import tempfile
 import threading
 import uuid
@@ -21,7 +22,11 @@ from typing import Any
 from app.atomic_io import atomic_write_json
 from app.app_logger import app_log
 
-_JOBS_PATH = Path(__file__).parent.parent / "rule_hygiene_jobs.json"
+_JOBS_PATH = Path(
+    os.environ.get(
+        "RULE_HYGIENE_JOBS_FILE", str(Path(__file__).parent.parent / "rule_hygiene_jobs.json")
+    )
+)
 _lock = threading.Lock()
 _scheduler = None  # BackgroundScheduler instance, set by init_scheduler
 _running_jobs: set[str] = set()

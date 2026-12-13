@@ -1,0 +1,20 @@
+# chkHealth demo: the whole app on a synthetic Check Point Provider-1.
+# No management server, API key, directory service or .env file is needed,
+# and nothing is kept: data lives in memory and is gone when it stops.
+#   docker compose -f docker-compose.demo.yml up --build
+#   open http://127.0.0.1:8200  (demo-admin or demo-analyst, password gatecrest-demo)
+# Bound to this computer only. Set DEMO_PORT to use another port.
+name: chkhealth-demo
+
+services:
+  chkhealth-demo:
+    build: .
+    image: chkhealth:demo
+    environment:
+      DEMO_MODE: "true"
+      DEMO_DATA_DIR: /app/data/demo
+      COOKIE_SECURE: "false"
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8200}:8080"
+    tmpfs:
+      - /app/data:uid=1000,gid=1000,mode=0700

@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Demo mode:** `DEMO_MODE=true` runs the whole app on a synthetic, in-process Check Point Provider-1 for a fictional company: three domains, ten gateways and clusters (R81.10, R81.20, R82), a standby MDS, a cluster member with lost SIC, pending installs, BGP peers, and policies that trip all nine Rule Hygiene checks. No management server, API key or directory service needed; hosts are `*.demo.invalid` and any other host is refused; addresses are RFC 5737 documentation ranges. Seeds `demo-admin` and a domain-restricted `demo-analyst`, 30 days of dashboard history, and refuses admin changes and email. `docker-compose.demo.yml` serves it on `127.0.0.1:8200` with data on a tmpfs. See `docs/demo.md`.
+- `CONFIG_DELTA_JOBS_FILE` and `RULE_HYGIENE_JOBS_FILE` settings for where the scheduled job lists are kept (default unchanged).
+- README and `docs/features.md` now describe Rule Hygiene and Config Delta.
 - **Device Review — Hardware Model charts:** Bar charts of devices by hardware model, global (all domains, under the version summary; click a bar for the device list) and per-domain (click a bar to filter the device table). Each cluster member counts as its own device (a cluster with no member list is counted as 2). Blank models are "Unknown". The version cache now also stores `hardware` and `units` per device.
 - Project foundation: Flask app factory, local bcrypt auth, group-based access control
 - Admin tab: user management, group management, application log viewer, settings

@@ -3,6 +3,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+DEMO_MODE = os.environ.get("DEMO_MODE", "").strip().lower() in ("1", "true", "yes")
+if DEMO_MODE:
+    # Point every host at the synthetic Provider-1 and every data file at a
+    # throwaway folder before the settings below are read. See app/demo.py.
+    from app.demo import prepare_environment
+
+    prepare_environment()
+
 
 def _require_secret_key() -> str:
     val = os.environ.get("SECRET_KEY", "")
@@ -15,6 +23,7 @@ def _require_secret_key() -> str:
 
 
 class Config:
+    DEMO_MODE = DEMO_MODE
     SECRET_KEY = _require_secret_key()
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
