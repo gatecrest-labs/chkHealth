@@ -25,3 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - BGP peer summary (state, uptime, prefixes received/active) on the Routing Protocols tab (R82+)
 - Version gate banners — each tab displays a clear minimum-version message when the gateway does not meet the requirement
 - `GAIA_TIMEOUT` config variable (default 15 seconds) for controlling Gaia API call timeout
+
+### Security
+- **Shared security checks:** `.github/workflows/security-checks.yml` runs the Gatecrest Labs shared security workflow (kept in `gatecrest-labs/.github`) on every pull request, on pushes to `main` and `development`, and every Monday: CodeQL for Python, JavaScript and the workflow files, a gitleaks secret scan, and dependency review on pull requests. The checks warn instead of failing for now.
