@@ -31,3 +31,7 @@ uv run pytest -v
 2. Write tests for new behaviour
 3. Ensure all tests pass (`uv run pytest`)
 4. Open a PR against the `development` branch with a clear description
+
+CI also runs the shared security checks (CodeQL, a gitleaks secret scan and dependency
+review) from [.github/workflows/security-checks.yml](.github/workflows/security-checks.yml).
+They warn instead of failing for now; read their summary on your pull request.
