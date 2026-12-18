@@ -49,7 +49,8 @@ below.** `nat_gateway_public_ip` only covers internet-bound traffic (ECR, AWS AP
 ### Phase 2 — secrets
 
 ```bash
-# Generate SECRET_KEY (run from the chkHealth repo root)
+# Generate SECRET_KEY (run from the chkHealth repo root, in an interactive
+# terminal: the key is printed once and never to a pipe or file)
 uv run python manage_users.py secret
 
 aws secretsmanager put-secret-value \

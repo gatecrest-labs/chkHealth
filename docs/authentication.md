@@ -99,6 +99,8 @@ uv run python manage_users.py list
 uv run python manage_users.py secret
 ```
 
+> `manage_users.py secret` prints the key once, and only in an interactive terminal. With output piped or redirected it stops with an error and prints no key, so the key never lands in a log or file. In Docker, run it with `docker exec -it chkhealth uv run python manage_users.py secret` (`-t` gives it a terminal).
+
 > **Important:** Always keep at least one local `admin` account. It is your only recovery path if the app is otherwise inaccessible.
 
 ---
