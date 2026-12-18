@@ -29,7 +29,7 @@ sudo chown chkhealth:chkhealth /opt/chkhealth/certs/key.pem
 
 ## SECRET_KEY
 
-- Must be a long, random string (at least 32 bytes of entropy). Generate with: `python manage_users.py secret`
+- Must be a long, random string (at least 32 bytes of entropy). Generate with: `python manage_users.py secret` (it prints the key once, only in an interactive terminal, so it never lands in a log or redirected file)
 - Never reuse a key from another app or environment.
 - Rotating the key immediately invalidates all active sessions (every user is logged out). Schedule rotation during a maintenance window.
 

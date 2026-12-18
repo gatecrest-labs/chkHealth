@@ -14,7 +14,7 @@ output "ingress_static_ip" {
 }
 
 output "secret_key_id" {
-  description = "Set value: echo -n \"$(gcloud run ... manage_users.py secret)\" | gcloud secrets versions add chkhealth-SECRET_KEY --data-file=-"
+  description = "Set value: run manage_users.py secret in a terminal, then echo -n \"PASTE_GENERATED_KEY\" | gcloud secrets versions add chkhealth-SECRET_KEY --data-file=-"
   value       = google_secret_manager_secret.secret_key.secret_id
 }
 

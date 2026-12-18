@@ -28,3 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Security
 - **Shared security checks:** `.github/workflows/security-checks.yml` runs the Gatecrest Labs shared security workflow (kept in `gatecrest-labs/.github`) on every pull request, on pushes to `main` and `development`, and every Monday: CodeQL for Python, JavaScript and the workflow files, a gitleaks secret scan, and dependency review on pull requests. The checks warn instead of failing for now.
+- **Code-scanning fixes (CodeQL):**
+  - Admin API errors no longer echo exception text. Validation and "job not found" errors still show the message the app wrote (now without the stray quotes a `KeyError` added); an unexpected failure reading a layer's rulebase in the policy-layer diagnostic is logged in full and shown as a fixed sentence with an error id that matches the server log. Helpers in `app/errors.py`.
+  - Login `next` link: backslashes are removed before the same-site check and the redirect is rebuilt as a single-slash path, so `/\evil.example` can no longer send a signed-in user to another site.
+  - Config-Delta task ids must be UUIDs and the task file path must stay inside the task folder; any other id answers 404 "Task not found".
+  - `manage_users.py secret` prints the new `SECRET_KEY` once, and only when standard output is an interactive terminal; piped or redirected output gets an error and no key, so the key cannot end up in a log or file.
+  - Left as is (false positives): RADIUS MD5 in `app/radius_auth.py` and its tests (required by RFC 2865), and the SHA-256 in the 4tExecutive feed's bearer-token check, which only evens out the constant-time comparison and stores nothing. CodeQL still flags the guarded key print in `manage_users.py secret`: it cannot see the terminal check, and printing the key is what the command is for.

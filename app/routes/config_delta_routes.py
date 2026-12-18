@@ -31,19 +31,38 @@ _TASK_DIR = os.path.join(
 )
 
 
-def _task_path(task_id: str) -> str:
-    return os.path.join(_TASK_DIR, f"{task_id}.json")
+def _task_path(task_id: str) -> str | None:
+    """Path of a task file, or None when *task_id* is not one of ours.
+
+    Task ids are uuid4 strings; anything else (a crafted id from the URL) is
+    refused, and the resolved path must stay inside the task directory.
+    """
+    try:
+        canonical = str(uuid.UUID(task_id))
+    except (ValueError, TypeError, AttributeError):
+        return None
+    base = os.path.realpath(_TASK_DIR)
+    full = os.path.realpath(os.path.join(base, canonical + ".json"))
+    if not full.startswith(base + os.sep):
+        return None
+    return full
 
 
 def _write_task(task_id: str, data: dict) -> None:
+    path = _task_path(task_id)
+    if path is None:
+        raise ValueError("invalid task id")
     os.makedirs(_TASK_DIR, exist_ok=True)
-    with open(_task_path(task_id), "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f)
 
 
 def _read_task(task_id: str) -> dict | None:
+    path = _task_path(task_id)
+    if path is None:
+        return None
     try:
-        with open(_task_path(task_id), encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
     except FileNotFoundError:
         return None

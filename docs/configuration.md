@@ -20,6 +20,8 @@ Copy `.env.example` to `.env` and fill in your values. The file is gitignored â€
 > ```bash
 > uv run python manage_users.py secret
 > ```
+>
+> The command prints the key once, and only in an interactive terminal; piped or redirected output gets an error and no key.
 
 ---
 
