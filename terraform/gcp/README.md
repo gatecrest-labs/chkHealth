@@ -57,7 +57,8 @@ Outputs include `artifact_registry_repo`, `nat_egress_ip`, `ingress_static_ip`.
 ### Phase 2 — secrets
 
 ```bash
-# Generate SECRET_KEY (run from the chkHealth repo root)
+# Generate SECRET_KEY (run from the chkHealth repo root, in an interactive
+# terminal: the key is printed once and never to a pipe or file)
 uv run python manage_users.py secret
 
 echo -n "PASTE_GENERATED_KEY" \

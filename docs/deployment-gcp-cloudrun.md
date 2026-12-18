@@ -78,7 +78,8 @@ Outputs to note:
 ## Phase 2 — Secrets
 
 ```bash
-# Generate SECRET_KEY (run from the chkHealth repo root)
+# Generate SECRET_KEY (run from the chkHealth repo root, in an interactive
+# terminal: the key is printed once and never to a pipe or file)
 uv run python manage_users.py secret
 
 cd terraform/gcp

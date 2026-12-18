@@ -69,12 +69,25 @@ def _clear_failures(ip: str, username: str) -> None:
         _user_failures.pop(norm, None)
 
 
+def _clean_next(url: str) -> str:
+    """Remove backslashes, which browsers treat like forward slashes."""
+    return url.replace("\\", "")
+
+
 def _safe_redirect(url: str) -> bool:
+    """Return True only for same-site relative paths.
+
+    Browsers read ``/\\evil.example`` as ``//evil.example`` and leave the site,
+    so backslashes are removed before the check; callers redirect to the same
+    cleaned value (:func:`_clean_next`).
+    """
+    url = _clean_next(url)
     parsed = urlparse(url)
     return (
         not parsed.scheme
         and not parsed.netloc
         and parsed.path.startswith("/")
+        and not url.startswith("//")
         and url != "/login"
     )
 
@@ -124,9 +137,11 @@ def login():
             session["allowed_tabs"] = allowed
             session["login_at"] = int(time.time())
             app_log("INFO", "auth", "Login successful", username=username, role=role)
-            next_url = request.args.get("next", "").strip()
+            next_url = _clean_next(request.args.get("next", "").strip())
             if next_url and _safe_redirect(next_url):
-                return redirect(next_url)
+                # Rebuild as one leading "/" plus the path, so the target can
+                # only ever be a path on this site.
+                return redirect("/" + next_url.lstrip("/"))
             return redirect(_first_allowed_url(allowed))
         _record_failure(ip, username)
         app_log("WARN", "auth", "Failed login attempt", username=username, remote=ip)

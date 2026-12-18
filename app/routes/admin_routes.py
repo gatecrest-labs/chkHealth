@@ -10,6 +10,7 @@ from app.auth import list_users
 from app.app_logger import app_log, clear_log_entries, get_log_entries, set_log_level
 from app.app_settings import get_all as get_all_settings, set_setting
 from app import registry
+from app.errors import internal_error, public_message
 from app.security import internal_api_error
 
 bp = Blueprint("admin", __name__)
@@ -103,7 +104,7 @@ def api_logs_level():
         set_log_level(level)
         return jsonify({"ok": True, "level": level})
     except ValueError as exc:
-        return jsonify({"error": str(exc)}), 400
+        return jsonify({"error": public_message(exc)}), 400
 
 
 @bp.route("/admin/api/logs", methods=["DELETE"])
@@ -309,7 +310,7 @@ def api_rh_jobs_create():
         )
         return jsonify(job), 201
     except (ValueError, KeyError) as exc:
-        return jsonify({"error": str(exc)}), 400
+        return jsonify({"error": public_message(exc)}), 400
 
 
 @bp.route("/admin/api/hygiene-jobs/<job_id>", methods=["PUT"])
@@ -329,9 +330,9 @@ def api_rh_jobs_update(job_id: str):
         )
         return jsonify(job)
     except KeyError as exc:
-        return jsonify({"error": str(exc)}), 404
+        return jsonify({"error": public_message(exc)}), 404
     except ValueError as exc:
-        return jsonify({"error": str(exc)}), 400
+        return jsonify({"error": public_message(exc)}), 400
 
 
 @bp.route("/admin/api/hygiene-jobs/<job_id>", methods=["DELETE"])
@@ -350,7 +351,7 @@ def api_rh_jobs_delete(job_id: str):
         )
         return jsonify({"ok": True})
     except KeyError as exc:
-        return jsonify({"error": str(exc)}), 404
+        return jsonify({"error": public_message(exc)}), 404
 
 
 @bp.route("/admin/api/hygiene-jobs/<job_id>/run", methods=["POST"])
@@ -461,7 +462,14 @@ def api_diag_policy_layers():
                         for il in inline_layers
                     ]
                 except Exception as exc:
-                    linfo["rulebase_error"] = str(exc)
+                    linfo["rulebase_error"] = internal_error(
+                        "admin_diag",
+                        "Could not read this layer's rulebase",
+                        exc,
+                        domain=domain,
+                        package=package,
+                        layer=linfo.get("name"),
+                    )
                 layer_info.append(linfo)
         return jsonify({"domain": domain, "package": package, "layers": layer_info})
     except Exception as exc:
