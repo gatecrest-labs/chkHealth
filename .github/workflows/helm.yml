@@ -1,0 +1,32 @@
+# Lints the Helm chart and renders it, with the default settings and (where there is one) the
+# demo settings. Needs no cluster.
+name: Helm chart
+
+on:
+  push:
+    branches: [main, development]
+    paths: ["charts/**", ".github/workflows/helm.yml"]
+  pull_request:
+    paths: ["charts/**", ".github/workflows/helm.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+
+      - name: Lint and render
+        env:
+          IMAGE: --set image.repository=registry.example/chkhealth --set image.tag=ci
+        run: |
+          helm lint --strict charts/chkhealth $IMAGE --set env.CP_MDS_PRIMARY=lint.example
+          helm template chkhealth charts/chkhealth $IMAGE --set env.CP_MDS_PRIMARY=lint.example > /dev/null
+          helm lint --strict charts/chkhealth -f charts/chkhealth/values-demo.yaml $IMAGE
+          helm template chkhealth charts/chkhealth -f charts/chkhealth/values-demo.yaml $IMAGE > /dev/null

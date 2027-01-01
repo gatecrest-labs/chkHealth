@@ -1,0 +1,12 @@
+# Demo mode: invented data, no Check Point server, no secret needed.
+#   helm install chkhealth charts/chkhealth -n chkhealth --create-namespace \
+#     -f charts/chkhealth/values-demo.yaml --set image.repository=<registry>/chkhealth --set image.tag=<tag>
+env:
+  DEMO_MODE: "true"
+  DEMO_DATA_DIR: /app/data/demo
+  CP_MDS_PRIMARY: null
+  CONFIG_DELTA_JOBS_FILE: null
+  RULE_HYGIENE_JOBS_FILE: null
+requiredEnv: []
+secret:
+  enabled: false
