@@ -5,11 +5,9 @@
       "inputSchema": {
         "properties": {
           "domain": {
-            "title": "Domain",
             "type": "string"
           },
           "name": {
-            "title": "Name",
             "type": "string"
           }
         },
@@ -17,7 +15,6 @@
           "domain",
           "name"
         ],
-        "title": "get_gatewayArguments",
         "type": "object"
       },
       "name": "get_gateway"
@@ -27,16 +24,13 @@
       "inputSchema": {
         "properties": {
           "domain": {
-            "title": "Domain",
             "type": "string"
           },
           "limit": {
             "default": 100,
-            "title": "Limit",
             "type": "integer"
           },
           "name": {
-            "title": "Name",
             "type": "string"
           }
         },
@@ -44,7 +38,6 @@
           "domain",
           "name"
         ],
-        "title": "get_gateway_routesArguments",
         "type": "object"
       },
       "name": "get_gateway_routes"
@@ -54,21 +47,17 @@
       "inputSchema": {
         "properties": {
           "domain": {
-            "title": "Domain",
             "type": "string"
           },
           "limit": {
             "default": 50,
-            "title": "Limit",
             "type": "integer"
           },
           "offset": {
             "default": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "package": {
-            "title": "Package",
             "type": "string"
           }
         },
@@ -76,7 +65,6 @@
           "domain",
           "package"
         ],
-        "title": "get_rulebaseArguments",
         "type": "object"
       },
       "name": "get_rulebase"
@@ -85,7 +73,6 @@
       "description": "List the Check Point domains (CMAs) on the management server.\n\nReturns each domain's name and comment. Use a name from here as the\n`domain` argument of every other tool.",
       "inputSchema": {
         "properties": {},
-        "title": "list_domainsArguments",
         "type": "object"
       },
       "name": "list_domains"
@@ -95,14 +82,12 @@
       "inputSchema": {
         "properties": {
           "domain": {
-            "title": "Domain",
             "type": "string"
           }
         },
         "required": [
           "domain"
         ],
-        "title": "list_gatewaysArguments",
         "type": "object"
       },
       "name": "list_gateways"
@@ -112,14 +97,12 @@
       "inputSchema": {
         "properties": {
           "domain": {
-            "title": "Domain",
             "type": "string"
           }
         },
         "required": [
           "domain"
         ],
-        "title": "list_packagesArguments",
         "type": "object"
       },
       "name": "list_packages"
@@ -128,7 +111,6 @@
       "description": "Check the management layer: each configured MDS, SmartEvent and log server.\n\nStatus is healthy, standby (an MDS that answers but is not active),\nreachable (port open but the API refused) or unreachable.",
       "inputSchema": {
         "properties": {},
-        "title": "management_healthArguments",
         "type": "object"
       },
       "name": "management_health"
@@ -138,19 +120,16 @@
       "inputSchema": {
         "properties": {
           "domain": {
-            "title": "Domain",
             "type": "string"
           },
           "from_days": {
             "default": 30,
-            "title": "From Days",
             "type": "integer"
           }
         },
         "required": [
           "domain"
         ],
-        "title": "pending_installsArguments",
         "type": "object"
       },
       "name": "pending_installs"
@@ -171,15 +150,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Checks"
+            "default": null
           },
           "domain": {
-            "title": "Domain",
             "type": "string"
           },
           "package": {
-            "title": "Package",
             "type": "string"
           }
         },
@@ -187,7 +163,6 @@
           "domain",
           "package"
         ],
-        "title": "run_hygieneArguments",
         "type": "object"
       },
       "name": "run_hygiene"
@@ -197,16 +172,13 @@
       "inputSchema": {
         "properties": {
           "domain": {
-            "title": "Domain",
             "type": "string"
           },
           "limit": {
             "default": 25,
-            "title": "Limit",
             "type": "integer"
           },
           "query": {
-            "title": "Query",
             "type": "string"
           }
         },
@@ -214,7 +186,6 @@
           "domain",
           "query"
         ],
-        "title": "search_objectsArguments",
         "type": "object"
       },
       "name": "search_objects"
@@ -224,11 +195,9 @@
       "inputSchema": {
         "properties": {
           "domain": {
-            "title": "Domain",
             "type": "string"
           },
           "object_name": {
-            "title": "Object Name",
             "type": "string"
           }
         },
@@ -236,7 +205,6 @@
           "domain",
           "object_name"
         ],
-        "title": "where_usedArguments",
         "type": "object"
       },
       "name": "where_used"
