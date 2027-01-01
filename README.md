@@ -234,6 +234,23 @@ docker run -d \
 
 ---
 
+### Deploy to Kubernetes (Helm)
+
+[`charts/chkhealth/`](charts/chkhealth/) deploys chkHealth to GKE, or any Kubernetes cluster, in one command:
+
+```bash
+helm install chkhealth charts/chkhealth --namespace chkhealth --create-namespace \
+  --set image.repository=<registry>/chkhealth --set image.tag=<tag> \
+  --set env.CP_MDS_PRIMARY=<management server>
+```
+
+Add `-f charts/chkhealth/values-demo.yaml` to try it in demo mode (leave out `env.CP_MDS_PRIMARY`).
+
+It creates the same objects as the GKE Terraform in
+[gatecrest-labs/terraform-scripts](https://github.com/gatecrest-labs/terraform-scripts), so deploy
+with one or the other. Secrets stay out of the chart: you create a Kubernetes Secret and Helm's
+notes print the command. The chart's [README](charts/chkhealth/README.md) lists the settings.
+
 ## Configuration
 
 See `.env.example` for all available configuration options.
